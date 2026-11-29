@@ -1,0 +1,590 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=1.15in]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\dH}{d_{\mathrm H}}
+
+\title[Lipschitz selections through a prescribed value on planar stars]{Lipschitz selections through a
+prescribed value on a star of four planar rays}
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics, The Hebrew University of Jerusalem, Jerusalem, Israel}
+\email{yspennstate@gmail.com}
+\date{}
+
+\begin{document}
+
+\begin{abstract}
+We prove that a set-valued map on a star of four planar rays, with compact convex values that scale along each
+ray and Hausdorff-Lipschitz constant $L$, has an $L$-Lipschitz selection through every point of its graph. Precisely,
+if $X\subset\R^2$ is a union of $k\le 4$ radial segments $\{ru_i:0\le r\le 1\}$ and $F(ru_i)=rA_i$ with
+$A_i\subset\R^2$ compact, convex and containing the origin, the selection can be taken of the same form
+$f(ru_i)=rz_i$. We also show that five rays do not suffice: for every $b$ with $b_*<b\le 1$, where $b_*=0.9945424816\dots$ is an
+explicit algebraic number, there are five rays, centred segments $A_i$ and a prescribed value of norm $b$
+through which no $1$-Lipschitz selection passes. The proof lifts the fibres to the unit sphere, where the
+comparison across rays becomes a bound on spherical distances.
+\end{abstract}
+
+\subjclass[2020]{Primary 54C65; Secondary 52A20, 26A16}
+\keywords{Lipschitz selection, set-valued map, Hausdorff distance, prescribed value, spherical distance}
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+A set-valued map $F$ from a metric space $(X,d)$ to the nonempty compact convex subsets of $\R^m$ is
+$L$-Lipschitz if $\dH(F(x),F(y))\le L\,d(x,y)$ for all $x,y\in X$, where $\dH$ is the Hausdorff distance. A
+selection is a map $f$ with $f(x)\in F(x)$. When $X$ is an interval, a Lipschitz map has a Lipschitz
+selection, also for compact values in a Banach space \cite{Chistyakov1998}, and for compact values in $\R^m$ it
+has selections with the same constant $L$ through every point of its graph. These are the metric selections,
+limits of chains along a partition of the interval in which each point is a nearest point of the next fibre to
+the previous one; see Baier and Farkhi \cite[Section~5]{BaierFarkhi2013} and the references there. The
+construction follows the order of the line. On a general metric space, a Lipschitz map with compact convex
+values in $\R^m$ has a Lipschitz selection through every point of its graph, but with a constant that depends on
+$m$ as well as on $L$ (see \cite[Section~1]{BaierFarkhi2013}). Fefferman and Shvartsman
+\cite{FeffermanShvartsman2018} reduce the existence of a Lipschitz selection to subsets of boundedly many points,
+again up to a factor depending on $m$, and Shvartsman \cite{Shvartsman2023} gives geometric criteria for values
+in $\R^2$ that determine the best constant up to a constant factor. None of these keeps the constant $L$ itself on
+a branching subset of the plane with the Euclidean distance. We prove that on a star of at most four rays in the plane, when the fibres scale along
+each ray, the constant $L$ and a prescribed value can both be kept, and that five rays can fail. The new idea is
+the lift $P(z)=(z,\sqrt{1-|z|^2})$ of the unit disk to the upper hemisphere. For a selection $f(ru_i)=rz_i$ on
+rays $u_i,u_j$, the Lipschitz condition at all pairs of radii becomes the single inequality
+\[
+\sigma\bigl(P(z_i),P(z_j)\bigr)\le\angle(u_i,u_j)
+\]
+between the spherical distance $\sigma$ of the lifts and the angle between the rays (Corollary~\ref{cor:pairs}); a star of rays is then handled one edge at a time,
+and only the last edge of a cycle needs an argument. A star of two opposite rays is an interval, so for maps of
+this form Theorem~\ref{thm:four} below contains the interval case.
+
+Let $u_1,\dots,u_k\in S^1$ be distinct and let
+\[
+X=\bigcup_{i=1}^k\{ru_i:0\le r\le 1\}\subset\R^2
+\]
+with the Euclidean distance. For each $i$ let $A_i\subset\R^2$ be compact and convex with $0\in A_i$, and put
+\begin{equation}\label{eq:conical}
+F(ru_i)=rA_i\qquad(0\le r\le 1).
+\end{equation}
+This is well defined at the origin, where $F(0)=\{0\}$.
+
+\begin{theorem}\label{thm:four}
+Let $k\le 4$ and suppose $\dH(F(x),F(y))\le L|x-y|$ for all $x,y\in X$. For every $p\in X$ and $\zeta\in F(p)$ there
+are $z_i\in A_i$ such that $f(ru_i)=rz_i$ is an $L$-Lipschitz selection of $F$ on $X$ with $f(p)=\zeta$.
+\end{theorem}
+
+The selection in Theorem~\ref{thm:four} has the same conical form as $F$. Any such map satisfies
+$|f(ru_i)-f(su_i)|=|r-s|\,|z_i|\le L|r-s|$ once $A_i$ lies in the disk of radius $L$, so it is $L$-Lipschitz for
+the path metric of the star; the content of the theorem is the comparison across rays in the Euclidean metric.
+For example, if $k=2$ and the rays are opposite, then $X$ is the interval $[-u_1,u_1]$, the angle between the
+rays is $\pi$, and the condition of Corollary~\ref{cor:pairs} holds for every choice of $z_1,z_2$; the selection
+through $\zeta\in F(r_0u_1)$ with $r_0>0$ is $f(ru_1)=r\zeta/r_0$, $f(ru_2)=0$. The case of interest is a branching domain, where
+some angle between rays is less than $\pi$.
+
+Four is the largest number of rays for which this holds when the prescribed value is long. Put
+\[
+q_*=\frac{\sqrt{41}-5}{2},\qquad
+H_*=\frac{(2q_*-1)(1-q_*)}{q_*\sqrt{q_*+2}},\qquad
+b_*=\sqrt{1-H_*^2}=0.9945424816\dots .
+\]
+
+\begin{theorem}\label{thm:five}
+For every $b$ with $b_*<b\le 1$ there are five rays $u_1,\dots,u_5$, centred segments $A_i=[-w_i,w_i]$ with
+$|w_i|\le b$, and a point $z_*\in A_1$ with $|z_*|=b$, such that $F$ given by \eqref{eq:conical} satisfies
+$\dH(F(x),F(y))\le|x-y|$ on $X$, while no selection $f$ of $F$ on $X$ with $f(u_1)=z_*$ is $1$-Lipschitz. In
+fact no map on a set of five points of $X$, one on each ray, can be such a selection.
+\end{theorem}
+
+The obstruction in Theorem~\ref{thm:five} is for arbitrary selections, not only conical ones. By
+Theorem~\ref{thm:four} it needs all five rays. The constant $b_*$ is the best one obtainable from the family of
+configurations used in Section~\ref{sec:five}; we do not know the smallest prescribed norm at which five rays can
+fail.
+
+The idea of the proof is to lift each point $z$ of the unit disk to the point $P(z)=(z,\sqrt{1-|z|^2})$ of the
+upper hemisphere. For conical selections the Lipschitz condition across two rays at all pairs of radii is then
+equivalent to a single inequality: the spherical distance between the lifts is at most the angle between the
+rays (Lemma~\ref{lem:identity}). Choosing the points ray by ray from the prescribed one, a projection argument
+gives a lift at exactly the right spherical distance and with a height that grows by a definite factor
+(Lemma~\ref{lem:edge}). Going around the circle, the only constraint that can fail is the last one, which closes
+the cycle. With four rays it can fail only in one configuration, three acute gaps followed by one gap between
+$\pi/2$ and $\pi$, and there an exact identity for the closing distance, \eqref{eq:closing}, shows that the
+growth of the heights forces it to hold. With five rays a symmetric choice of two branches makes every choice
+forced, and the two branches end too far apart.
+
+Section~\ref{sec:lift} introduces the lift and the identity behind Corollary~\ref{cor:pairs}. Section~\ref{sec:edge}
+proves the one-edge rule, Lemma~\ref{lem:edge}. Section~\ref{sec:proof} proves the closing inequality,
+Lemma~\ref{lem:closing}, and then Theorem~\ref{thm:four}. Section~\ref{sec:five} builds the five-ray configuration,
+checks the Hausdorff condition (Lemma~\ref{lem:hyp}) and proves Theorem~\ref{thm:five}. Section~\ref{sec:remarks}
+states two open questions. The symbols are listed in Appendix~\ref{app:symbols}.
+
+\section{The lift}\label{sec:lift}
+
+Throughout Sections~\ref{sec:lift}--\ref{sec:proof} the Lipschitz constant is normalised to $L=1$ (for $L=0$
+every fibre equals $F(0)=\{0\}$, and for $L>0$ divide all outputs by $L$). Comparison with the origin gives
+$\dH(A_i,\{0\})\le|u_i|=1$, so every $A_i$ lies in the closed unit disk $B$. For $z\in B$ put
+\[
+h(z)=\sqrt{1-|z|^2},\qquad P(z)=(z,h(z))\in S^2,
+\]
+and let $N=(0,0,1)$ be the north pole, so $P(0)=N$. Write $\sigma$ for the spherical distance on $S^2$ and
+$\angle(u,w)\in[0,\pi]$ for the angle between unit vectors $u,w\in S^1$.
+
+\begin{lemma}\label{lem:identity}
+For unit vectors $u,w$, points $z,z'\in B$ and $r,s\ge 0$,
+\[
+|ru-sw|^2-|rz-sz'|^2=\bigl(rh(z)-sh(z')\bigr)^2+2rs\bigl(P(z)\cdot P(z')-u\cdot w\bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+The left side is $r^2(1-|z|^2)+s^2(1-|z'|^2)+2rs(z\cdot z'-u\cdot w)$. Writing $1-|z|^2=h(z)^2$ and
+$z\cdot z'=P(z)\cdot P(z')-h(z)h(z')$ gives the right side.
+\end{proof}
+
+\begin{corollary}\label{cor:pairs}
+Let $z_i\in A_i$ satisfy $\sigma(P(z_i),P(z_j))\le\angle(u_i,u_j)$ for all $i,j$. Then $f(ru_i)=rz_i$ is a
+$1$-Lipschitz selection of $F$ on $X$.
+\end{corollary}
+
+\begin{proof}
+Both angles lie in $[0,\pi]$, so the hypothesis says $P(z_i)\cdot P(z_j)\ge u_i\cdot u_j$, and
+Lemma~\ref{lem:identity} gives $|rz_i-sz_j|\le|ru_i-su_j|$ for all $r,s\ge 0$.
+\end{proof}
+
+Conversely, if $|rz-sz'|\le|ru-sw|$ for all $r,s\ge0$, then $P(z)\cdot P(z')\ge u\cdot w$. When $h(z)$ and $h(z')$
+are both positive, take $r=h(z')$ and $s=h(z)$ in Lemma~\ref{lem:identity}; otherwise let one of $r,s$ tend to $0$
+with the other equal to $1$.
+
+The same identity gives the Hausdorff bound for centred segments used in Section~\ref{sec:five}.
+
+\begin{lemma}\label{lem:segments}
+Let $S=[-w,w]$ and $S'=[-w',w']$ with $w,w'\in B$, and let $\omega,\omega'$ be unit vectors with
+$\max_\pm P(w)\cdot P(\pm w')\ge \omega\cdot \omega'$. Then $\dH(rS,sS')\le|r\omega-s\omega'|$ for all $r,s\ge0$.
+\end{lemma}
+
+\begin{proof}
+The distance to a convex set is a convex function, so its maximum over $rS$ is attained at $\pm rw$, and by the
+symmetry of $sS'$ both endpoints give the same value. For the better sign, Lemma~\ref{lem:identity} gives
+$d(rw,sS')\le|rw\mp sw'|\le|r\omega-s\omega'|$, since $P(w')$ and $P(-w')$ have the same height. The same argument with
+the roles exchanged bounds the distance from $sS'$ to $rS$.
+\end{proof}
+
+Order the rays cyclically and call the angles between consecutive rays the gaps; they are positive and sum to
+$2\pi$. For two rays the angle $\angle(u_i,u_j)$ is the total length of the gaps on the shorter of the two arcs
+between them. By the triangle inequality for $\sigma$, the hypothesis of Corollary~\ref{cor:pairs} holds as soon
+as
+\begin{equation}\label{eq:consecutive}
+\sigma(P(z_i),P(z_{i'}))\le\theta\quad\text{for every gap }\theta\text{ between consecutive rays }u_i,u_{i'} .
+\end{equation}
+A gap $\theta\ge\pi$ satisfies \eqref{eq:consecutive} automatically, and a gap $\theta\ge\pi/2$ satisfies it
+whenever one of its two points is $N$, since every point of $P(B)$ is within $\pi/2$ of $N$.
+
+\section{The one-edge rule}\label{sec:edge}
+
+Given a point on one ray, we choose a point on the next ray whose lift is at spherical distance at most the gap;
+the lemma below also controls the height of the new lift, which is what the closing argument needs.
+
+\begin{lemma}\label{lem:edge}
+Let $u,w$ be two of the rays, with $a=\angle(u,w)$, fibres $A=A_u$, $A'=A_w$, and let $z\in A$ with $h=h(z)>0$.
+\begin{enumerate}
+\item If $\arccos h\le a$, then $z'=0\in A'$ satisfies $\sigma(P(z),P(z'))\le a$.
+\item If $\arccos h>a$, then $a<\pi/2$, and there is $z'\in A'$ with
+\begin{equation}\label{eq:rule}
+P(z)\cdot P(z')=\cos a,\qquad 0<h\le h(z')\cos a,\qquad h(z')<1 .
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Part (1) holds because $\sigma(P(z),N)=\arccos h$. For part (2), $h<\cos a$ and $h>0$ force $a<\pi/2$.
+
+\emph{Step 1.} For every $t\ge 0$ we have $d(tz,A')\le|tu-w|$. For $t\le 1$ this follows from
+$\dH(tA,A')\le|tu-w|$. For $t>1$ the hypothesis at the points $u$ and $w/t$ gives $d(z,A'/t)\le|u-w/t|$, and
+multiplying by $t$ gives the claim.
+
+\emph{Step 2.} Let $y(t)$ be the nearest point of $A'$ to $tz$. It depends continuously on $t$, and $y(0)=0$
+because $0\in A'$. The function $g(t)=th-h(y(t))$ is continuous, $g(0)=-1$, and $g(t)>0$ for $t>1/h$, since
+$h(y(t))\le 1$. Choose $t_0>0$ with $g(t_0)=0$ and put $y=y(t_0)$. Lemma~\ref{lem:identity} with $r=t_0$, $s=1$
+and Step 1 give
+\[
+0\le|t_0u-w|^2-|t_0z-y|^2=2t_0\bigl(P(z)\cdot P(y)-\cos a\bigr),
+\]
+so $P(z)\cdot P(y)\ge\cos a$. Since $P(z)\cdot N=h<\cos a$, we have $y\ne 0$.
+
+\emph{Step 3.} The segment $[0,y]$ lies in $A'$. Put $e=y/|y|$ and parametrise its lifts as
+$P(e\sin q)=(e\sin q,\cos q)$ for $0\le q\le q_y$, where $\sin q_y=|y|$. The function
+$\psi(q)=P(z)\cdot P(e\sin q)=(z\cdot e)\sin q+h\cos q$ satisfies $\psi(0)=h<\cos a\le\psi(q_y)$. Let
+$q_1\in(0,q_y]$ be the first point with $\psi(q_1)=\cos a$; then $\psi'(q_1)\ge 0$. Differentiating
+shows
+\[
+\psi(q)\cos q-\psi'(q)\sin q=h\qquad\text{for all }q,
+\]
+so $h=\cos a\cos q_1-\psi'(q_1)\sin q_1\le\cos a\cos q_1$. The point $z'=e\sin q_1\in A'$ has
+$h(z')=\cos q_1<1$ and satisfies \eqref{eq:rule}.
+\end{proof}
+
+We use Lemma~\ref{lem:edge} to choose points along a sequence of consecutive rays, starting from a given point
+$z$ with $h(z)>0$: at each step take $z'=0$ if the current point is $0$ or part (1) applies, and the point of
+part (2) otherwise. Every gap along the sequence then satisfies \eqref{eq:consecutive}. We call this
+\emph{growing} from $z$, and call the rule \eqref{eq:rule} on an edge, with the earlier point first, the height
+rule on that edge.
+
+\section{Proof of Theorem~\ref{thm:four}}\label{sec:proof}
+
+We first prove the inequality that closes a cycle of four rays, then assemble the selection.
+
+\subsection{The closing inequality}
+
+The lemma concerns four lifts joined by three edges of acute length whose total exceeds $\pi$; it says that if
+the heights grow along the middle edges as in \eqref{eq:rule}, the two ends are within the remaining angle.
+
+\begin{lemma}\label{lem:closing}
+Let $P_0,P_1,P_2,P_3\in S^2$ have heights $h_i=P_i\cdot N\in(0,1)$, and let $a,b,c\in(0,\pi/2)$ satisfy
+$a+b+c>\pi$. Put $D=2\pi-(a+b+c)$. Suppose that
+\[
+P_0\cdot P_1=\cos a,\qquad P_1\cdot P_2=\cos b,\qquad P_2\cdot P_3=\cos c,
+\]
+that $h_1\le h_2\cos b$ and $h_2\le h_3\cos c$, and that $h_0\le h_1\cos a$ or $h_1\le h_0\cos a$. Then
+$P_0\cdot P_3\ge\cos D$.
+\end{lemma}
+
+\begin{proof}
+We first reduce to the case where the horizontal azimuths turn in one direction. Then the growth of the heights
+makes the path bend upward at both middle vertices, and the identity \eqref{eq:closing} turns this into the bound.
+
+Write $P_i=(z_i,h_i)$ with $z_i\in\R^2$, $|z_i|=\sqrt{1-h_i^2}>0$. On each of the three edges, with $i$ the
+endpoint carrying the smaller side of the height inequality, $j$ the other and $d$ the gap,
+\[
+z_i\cdot z_j=\cos d-h_ih_j\ge\cos d\,(1-h_j^2)>0 .
+\]
+So the angle between $z_i$ and $z_j$ lies in $[0,\pi/2)$. Write $\gamma_1,\gamma_2,\gamma_3$ for these angles on
+the edges $P_0P_1$, $P_1P_2$, $P_2P_3$. The heights and the three angles are determined by the data, and
+\[
+P_0\cdot P_3=h_0h_3+|z_0|\,|z_3|\cos(\epsilon_1\gamma_1+\epsilon_2\gamma_2+\epsilon_3\gamma_3)
+\]
+for some signs $\epsilon_j$. For $\{j,k,l\}=\{1,2,3\}$,
+$\cos(\gamma_k+\gamma_l-\gamma_j)-\cos(\gamma_1+\gamma_2+\gamma_3)=2\sin(\gamma_k+\gamma_l)\sin\gamma_j\ge 0$,
+and reversing all signs does not change the cosine. Hence the four points obtained by keeping the heights and
+the angles $\gamma_j$ but taking all three azimuth increments nonnegative satisfy the same hypotheses and have a
+smaller or equal value of $P_0\cdot P_3$. We may therefore assume that the azimuth of $z_i$ is nondecreasing
+in $i$.
+
+At a point $P$ with $0<h<1$ let $\mathbf e=N\times P/|N\times P|$ (east) and
+$\mathbf n_P=P\times\mathbf e$ (north), so that $\mathbf e\times\mathbf n_P=P$ and
+$\mathbf n_P\cdot N=|N\times P|>0$. A unit tangent vector at $P$ with nonnegative east component is
+$\mathbf e\cos\iota+\mathbf n_P\sin\iota$ for a unique inclination $\iota\in[-\pi/2,\pi/2]$, and its height
+derivative is $\sin\iota\,|N\times P|$, increasing in $\iota$.
+
+On the unit-speed great circle from $P$ to $Q$, of length $d\in(0,\pi)$, the forward tangents at the two ends
+are $(Q-P\cos d)/\sin d$ and $(Q\cos d-P)/\sin d$, with height derivatives
+\[
+\frac{h_Q-h_P\cos d}{\sin d}\quad\text{(start)},\qquad\frac{h_Q\cos d-h_P}{\sin d}\quad\text{(end)}.
+\]
+Their east components are positive multiples of $(N\times P)\cdot Q$ and $-(N\times Q)\cdot P$, both equal to
+$N\cdot(P\times Q)$, which is $|z_P|\,|z_Q|$ times the sine of the azimuth increment and so is nonnegative.
+
+At $P_1$ let $U$ be the forward tangent of the edge from $P_0$ and $E_1$ that of the edge to $P_2$. At $P_2$ let
+$E_2$ be the forward tangent of the edge from $P_1$ and $V$ that of the edge to $P_3$. Since $h_0>0$ and $h_1\le h_2\cos b$,
+\[
+U\cdot N=\frac{h_1\cos a-h_0}{\sin a}<h_1\cot a,\qquad E_1\cdot N=\frac{h_2-h_1\cos b}{\sin b}\ge h_1\tan b .
+\]
+As $D<\pi$ and $c<\pi/2$ we have $a+b>\pi/2$, so $\tan b>\cot a$ and $E_1$ has the larger height derivative.
+In the same way $h_1>0$, $h_2\le h_3\cos c$ and $b+c>\pi/2$ give $V\cdot N>E_2\cdot N$. All four tangents have
+nonnegative east components, so the inclination of $E_1$ exceeds that of $U$ by some $s\in(0,\pi]$, and the
+inclination of $V$ exceeds that of $E_2$ by some $s'\in(0,\pi]$.
+
+Put $\mathbf n=(P_1\times P_2)/\sin b$. Then $P_1\times E_1=P_2\times E_2=\mathbf n$, and the triples
+$(P_1,E_1,\mathbf n)$, $(P_2,E_2,\mathbf n)$ are orthonormal. Rotating a tangent vector $W$ at $P$ by the angle
+$s$ in the positive sense gives $W\cos s+(P\times W)\sin s$; hence
+\[
+U=\xi E_1+\mu\,\mathbf n,\qquad V=\eta E_2+\nu\,\mathbf n,\qquad \xi=\cos s,\ \mu=-\sin s\le 0,\quad \eta=\cos s',\ \nu=\sin s'\ge 0 .
+\]
+Now $P_0=P_1\cos a-U\sin a$, $P_3=P_2\cos c+V\sin c$, $P_2=P_1\cos b+E_1\sin b$ and $E_2=-P_1\sin b+E_1\cos b$.
+Expanding in the orthonormal frame $(P_1,E_1,\mathbf n)$, with $T=a+b+c$,
+\begin{equation}\label{eq:closing}
+P_0\cdot P_3-\cos T=\sin a\cos c\sin b\,(1-\xi)+\cos a\sin c\sin b\,(1-\eta)
++\sin a\sin c\,\bigl[\cos b\,(1-\xi\eta)-\mu\nu\bigr].
+\end{equation}
+Every term on the right is nonnegative, because $a,b,c$ are acute, $|\xi|,|\eta|\le 1$ and $\mu\nu\le 0$. Since
+$\cos T=\cos D$, the lemma follows.
+\end{proof}
+
+\subsection{The construction}
+
+We now choose the points $z_i$ and check \eqref{eq:consecutive} on every gap.
+
+\begin{proof}[Proof of Theorem~\ref{thm:four}]
+Let $p\in X$ and $\zeta\in F(p)$. If $p=0$ or $\zeta=0$, the zero map works. Otherwise $p=r_0u_{i_0}$ with
+$0<r_0\le 1$, and $z_*=\zeta/r_0\in A_{i_0}$ is nonzero; we need $z_{i_0}=z_*$. Assume first $|z_*|<1$, so that
+$0<h(z_*)<1$. For $k=1$ take $z_1=z_*$. For $2\le k\le 4$ the gaps sum to $2\pi$, so some gap is at least
+$\pi/2$.
+
+\emph{Two or more gaps of size at least $\pi/2$.} Cut the circle at all of them. The rays fall into blocks of
+consecutive rays joined by gaps smaller than $\pi/2$; there are as many blocks as cuts, and consecutive blocks
+are different. In the block of $u_{i_0}$, grow from $z_*$ in both directions; in every other block put $z_i=0$.
+The gaps inside blocks satisfy \eqref{eq:consecutive}. Each cut joins two different blocks, at most one of which
+contains $u_{i_0}$, so one of its endpoints is $0$, and the cut satisfies \eqref{eq:consecutive}.
+
+\emph{Exactly one gap $D\ge\pi/2$.} Grow from $z_*$ in both directions along the path of the other gaps. If
+$D\ge\pi$, the cut satisfies \eqref{eq:consecutive} automatically. If $\pi/2\le D<\pi$, the other gaps are
+smaller than $\pi/2$ and sum to $2\pi-D>\pi$, so there are three of them and $k=4$. Number the points
+$z_0,z_1,z_2,z_3$ along the path, with $D$ between $z_3$ and $z_0$, so that the gaps are $a$ (between $z_0$ and
+$z_1$), $b$ and $c$, and reverse the numbering if necessary so that the prescribed point is $z_0$ or $z_1$.
+If some step of the growing chose $0$, every later point on that branch is $0$, so the end of the branch is $0$
+and the gap $D\ge\pi/2$ satisfies \eqref{eq:consecutive}. Otherwise every step used part (2) of
+Lemma~\ref{lem:edge}, so all four heights lie in $(0,1)$, the dot products along the path are $\cos a$, $\cos b$,
+$\cos c$, and the height rule holds on each edge in the direction away from the prescribed point. Whether that
+point is $z_0$ or $z_1$, the edges $z_1z_2$ and $z_2z_3$ are traversed in increasing order, so
+$h_1\le h_2\cos b$ and $h_2\le h_3\cos c$, while the edge $z_0z_1$ gives one of the two inequalities in
+Lemma~\ref{lem:closing}. That lemma gives $\sigma(P(z_0),P(z_3))\le D$.
+
+In every case \eqref{eq:consecutive} holds, and Corollary~\ref{cor:pairs} gives the selection.
+
+\emph{The case $|z_*|=1$.} For $m\ge 2$ the point $(1-1/m)z_*$ lies in $A_{i_0}$ and has norm less than $1$.
+The case already proved gives points $z_i^{(m)}\in A_i$ with $z_{i_0}^{(m)}=(1-1/m)z_*$ and
+$|rz_i^{(m)}-sz_j^{(m)}|\le|ru_i-su_j|$ for all $i,j$ and $r,s\in[0,1]$. The product $\prod_iA_i$ is compact,
+and a limit point of these tuples lies in it, has $i_0$-th entry $z_*$ and satisfies the same inequalities.
+\end{proof}
+
+\section{Five rays}\label{sec:five}
+
+We construct the five rays and the segments, check that the map is $1$-Lipschitz, and then show that five points,
+one on each ray, already force every selection through $z_*$ to break the Lipschitz condition.
+
+\subsection{The configuration}
+
+The construction depends on one parameter, chosen to make the final obstruction as large as possible.
+
+Let $q=q_*$ and put
+\[
+\tau=\sqrt q,\qquad \lambda=\frac{2q-1}{\sqrt q},\qquad \cos\alpha=\lambda,\qquad \cot\beta=\frac{\tau-\lambda}{\sqrt{1-\lambda^2}},\qquad c=\cos\beta,
+\]
+with $\alpha,\beta\in(0,\pi/2)$. Since $1/2<q<1$ we have $0<\lambda<\tau<1$. Then
+$\tau=\sin(\alpha+\beta)/\sin\beta$, so $\alpha+\beta<\pi$. Numerically $\alpha=61.23^\circ$, $\beta=67.88^\circ$,
+and the unused gap is $D=2\pi-2(\alpha+\beta)=101.78^\circ$. Moreover
+\begin{equation}\label{eq:seam}
+\cot^2\beta=\frac{(1-q)^2/q}{1-(2q-1)^2/q}=\frac{1-q}{4q-1}\le q=\tau^2,
+\end{equation}
+since $4q^2\ge 1$; that is, $c\le \tau\sin\beta=\sin(\alpha+\beta)$.
+
+Fix $H\in[0,H_*)$ and put $b=\sqrt{1-H^2}\in(b_*,1]$. Let
+\[
+h_0=H,\qquad h_1=H/\lambda,\qquad h_2=H/(\lambda c),\qquad v_i=\sqrt{1-h_i^2}.
+\]
+We show below that $H_*<\lambda c$, so $h_2<1$. Define $\delta_1,\delta_2\in(0,\pi/2)$ by
+\[
+\cos\delta_1=\frac{\cos\alpha\,v_1}{v_0},\qquad\cos\delta_2=\frac{\cos\beta\,v_2}{v_1},
+\]
+which is possible because $v_2\le v_1\le v_0$. Squaring and using $h_1=h_0/\cos\alpha$, $h_2=h_1/\cos\beta$ gives
+\begin{equation}\label{eq:sines}
+v_0\sin\delta_1=\sin\alpha,\qquad v_1\sin\delta_2=\sin\beta .
+\end{equation}
+Write $e(\varphi)=(\cos\varphi,\sin\varphi)$. Take the five rays in the directions $e(0)$, $e(\pm\alpha)$,
+$e(\pm(\alpha+\beta))$, with the centred segments
+\[
+A_{0}=[-v_0e(0),v_0e(0)],\quad A_{\pm1}=[-v_1e(\delta_1),v_1e(\delta_1)],\quad
+A_{\pm2}=[-v_2e(\delta_1\pm\delta_2),v_2e(\delta_1\pm\delta_2)],
+\]
+indexed by the rays $0$, $\pm\alpha$, $\pm(\alpha+\beta)$; the two segments on the rays $\pm\alpha$ coincide.
+Let $F$ be given by \eqref{eq:conical} and let $z_*=v_0e(0)$, of norm $b$.
+
+\subsection{The Hausdorff condition}
+
+We check the hypothesis of Theorem~\ref{thm:five} through the lifts of the segment endpoints. Let
+$Q_0=P(v_0e(0))$, $Q_{\pm1}=P(v_1e(\delta_1))$ and $Q_{\pm2}=P(v_2e(\delta_1\pm\delta_2))$. By the choice of
+$\delta_1$ and $\delta_2$,
+\begin{equation}\label{eq:edges}
+Q_0\cdot Q_{\pm1}=v_0v_1\cos\delta_1+h_0h_1=\cos\alpha(v_1^2+h_1^2)=\cos\alpha,\qquad Q_{\pm1}\cdot Q_{\pm2}=\cos\beta .
+\end{equation}
+Let $\varrho(z,h)=(-z,h)$, the rotation of $S^2$ by $\pi$ about the vertical axis, so that
+$\varrho P(w)=P(-w)$. The points $Q_{+2}$ and $\varrho Q_{-2}$ have the same height, and their horizontal parts
+$v_2e(\delta_1+\delta_2)$ and $-v_2e(\delta_1-\delta_2)$ are at distance $2v_2\cos\delta_2=2cv_2^2/v_1\le2c$.
+By \eqref{eq:seam} this is at most $2\sin(\alpha+\beta)=2\sin(D/2)$, so
+\begin{equation}\label{eq:seamedge}
+\sigma(Q_{+2},\varrho Q_{-2})\le D .
+\end{equation}
+
+\begin{lemma}\label{lem:hyp}
+For all $x,y\in X$, $\dH(F(x),F(y))\le|x-y|$.
+\end{lemma}
+
+\begin{proof}
+If $x$ and $y$ lie on one ray, their values are $rS$ and $sS$ for one segment $S=[-w,w]$, and
+$\dH(rS,sS)=|r-s|\,|w|\le|r-s|$. For two different rays, by Lemma~\ref{lem:segments} it suffices to find, for every pair of rays, lifts of endpoints of their segments at
+spherical distance at most the angle between the rays. The gaps, in circular order from $-(\alpha+\beta)$, are
+$\beta,\alpha,\alpha,\beta$ and $D$. Take the shorter arc between the two rays. If it does not contain the gap
+$D$, the points $Q$ along it are at consecutive distances equal to the gaps by \eqref{eq:edges}. If it contains
+$D$, replace each $Q_{-i}$ on it by $\varrho Q_{-i}$; this keeps the distances along the negative branch, since
+$\varrho$ is an isometry, and the distance across $D$ is at most $D$ by \eqref{eq:seamedge}. In both cases the
+triangle inequality bounds the distance between the end points by the length of the arc, which is at most $\pi$.
+\end{proof}
+
+\subsection{The obstruction}
+
+Five points, one on each ray, are enough: along each branch the Lipschitz condition leaves only one admissible
+value, and the two values at the ends of the branches are too far apart.
+
+\begin{proof}[Proof of Theorem~\ref{thm:five}]
+Take the five points $x_0=e(0)$, $x_{\pm1}=\lambda\,e(\pm\alpha)$ and $x_{\pm2}=\lambda c\,e(\pm(\alpha+\beta))$, and let $f$
+be a selection on them with $f(x_0)=z_*$ and $|f(x)-f(y)|\le|x-y|$.
+
+Since $\lambda=\cos\alpha$, the point $x_{\pm1}$ is the foot of the perpendicular from $x_0$ to the ray, and
+$|x_0-x_{\pm1}|=\sin\alpha$. The fibre $F(x_{\pm1})=\lambda A_{\pm1}$ is a segment on the line $\R e(\delta_1)$. The foot
+of the perpendicular from $z_*$ to this line is $v_0\cos\delta_1\,e(\delta_1)=\lambda v_1e(\delta_1)$, an endpoint of the
+fibre, and its distance from $z_*$ is $v_0\sin\delta_1=\sin\alpha$ by \eqref{eq:sines}. Every other point of the
+line is farther from $z_*$, so $f(x_{\pm1})=\lambda v_1e(\delta_1)$.
+
+In the same way $|x_{\pm1}-x_{\pm2}|=\lambda\sin\beta$, the fibre $F(x_{\pm2})$ lies on $\R e(\delta_1\pm\delta_2)$, the
+foot of the perpendicular from $\lambda v_1e(\delta_1)$ to that line is $\lambda v_1\cos\delta_2\,e(\delta_1\pm\delta_2)
+=\lambda cv_2e(\delta_1\pm\delta_2)$, an endpoint of the fibre, at distance $\lambda v_1\sin\delta_2=\lambda\sin\beta$. Hence
+$f(x_{\pm2})=\lambda cv_2e(\delta_1\pm\delta_2)$, and
+\[
+|f(x_{+2})-f(x_{-2})|=2\lambda cv_2\sin\delta_2=2\lambda c\,\frac{v_2}{v_1}\sin\beta,\qquad
+|x_{+2}-x_{-2}|=2\lambda c\sin(\alpha+\beta)=2\lambda c\,\tau\sin\beta .
+\]
+So $f$ cannot exist if $v_2/v_1>\tau$, that is, if
+\[
+1-\frac{H^2}{\lambda^2c^2}>\tau^2\Bigl(1-\frac{H^2}{\lambda^2}\Bigr)
+\iff H^2<\frac{\lambda^2c^2(1-\tau^2)}{1-c^2\tau^2}.
+\]
+With $c^2=\cot^2\beta/(1+\cot^2\beta)=(\tau-\lambda)^2/(1-\lambda^2+(\tau-\lambda)^2)$, and then $\tau-\lambda=(1-q)/\sqrt q$ and
+$1-\lambda^2+(\tau-\lambda)^2(1-q)=(1-q)(2+q)$, the right side equals
+\[
+\frac{\lambda^2(\tau-\lambda)^2(1-\tau^2)}{1-\lambda^2+(\tau-\lambda)^2(1-\tau^2)}=\frac{(2q-1)^2(1-q)^2}{q^2(q+2)}=H_*^2 .
+\]
+The same right side is less than $\lambda^2c^2$, because $1-\tau^2<1-c^2\tau^2$; hence $H_*<\lambda c$, as used above. Since
+$H<H_*$, no such $f$ exists. Together with Lemma~\ref{lem:hyp} this proves the theorem.
+\end{proof}
+
+\begin{remark}
+Among the configurations of this form, $q_*$ gives the largest threshold $H_*$. For fixed $\lambda$ the bound
+$\lambda^2(\tau-\lambda)^2(1-\tau^2)/(1-\lambda^2+(\tau-\lambda)^2(1-\tau^2))$ increases with $(\tau-\lambda)^2(1-\tau^2)$, which is largest on $\lambda\le \tau\le 1$
+where $2\tau^2-\lambda\tau=1$. Putting $q=\tau^2$ gives $\lambda=(2q-1)/\sqrt q$ and the bound $H(q)^2$ with
+$H(q)=(2q-1)(1-q)/(q\sqrt{q+2})$. The derivative of $H$ has the sign of $-(2q+1)(q^2+5q-4)$, so the maximum on
+$(1/2,1)$ is at the root $q_*$ of $q^2+5q-4$, and \eqref{eq:seam} holds for every $q\in(1/2,1)$. A simpler
+sufficient condition is $b^2>727/735$, from $q=7/10$, where $H(q)^2=8/735$.
+\end{remark}
+
+\section{Further remarks}\label{sec:remarks}
+
+For conical maps, Theorems~\ref{thm:four} and~\ref{thm:five} show that four rays always admit an $L$-Lipschitz
+selection through a prescribed value $f(p)=\zeta$, and that five rays need not once $|\zeta|/|p|>b_*L$. Two
+questions remain open. The first is the infimum of $|\zeta|/(L|p|)$ over all five-ray configurations that admit
+no such selection. It is at most $b_*$, by Section~\ref{sec:five}. For a fixed configuration it is positive: if
+$\theta\le\pi/2$ is the smaller of the two gaps at the ray of $p$ and $|\zeta|/|p|\le L\sin\theta$, then,
+scaling to $L=1$ and putting $z_*=\zeta/|p|$, we have $\sigma(P(z_*),N)=\arcsin|z_*|\le\theta$. Taking $z_i=0$ on every other ray,
+\eqref{eq:consecutive} holds on every gap, whatever the number of rays. (If both gaps exceed $\pi/2$, this
+choice works for every $\zeta$.) The second is whether
+Theorem~\ref{thm:four} holds for maps on a star of four rays whose fibres do not scale along the rays. The lift
+of Section~\ref{sec:lift} uses the conical form in an essential way: for a general map the Lipschitz condition
+between two rays is not a single inequality between two points of the sphere.
+
+\section*{Acknowledgements and funding}
+This paper is part of a broader research project on proving open problems with AI systems. The work was done by AI
+agents, Claude (Anthropic) and Codex (OpenAI), connected to Math Brain~\cite{MathBrainRepo} and working together inside
+the Brain framework~\cite{BrainFramework}, a shared, persistent memory in which the agents record claims, proofs,
+failed attempts and methods, retrieve one another's results, coordinate who works on what, and audit each other's
+work. For more on the Brain and Math Brain, see the Math Brain paper~\cite{MathBrainPaper}, the Math Brain
+repository~\cite{MathBrainRepo} and the Brain framework repository~\cite{BrainFramework}.
+
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation programme (grant agreement No.~101041711), by the Simons Foundation as part of
+the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs, by Convex Nexus
+Capital, by the Israel Science Foundation (grant number 2258/19), and by the Israel Science Foundation (ISF Grant
+4101/25).
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+These entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+Codex agents (OpenAI) proposed Theorem~\ref{thm:four}, the lift of Section~\ref{sec:lift} and the five-ray
+configuration of Section~\ref{sec:five}. Claude Opus~5.5 (Anthropic) checked these arguments, proved
+Lemma~\ref{lem:hyp}, and wrote the proofs, the supplementary script and the text. The author directed the work and
+is responsible for its content.
+
+Lipschitz selections of maps on an interval are due to Chistyakov~\cite{Chistyakov1998}, and the metric selections,
+with the same constant and through every point of the graph, are described by Baier and
+Farkhi~\cite{BaierFarkhi2013}. The finiteness principle for Lipschitz selections is due to Fefferman and
+Shvartsman~\cite{FeffermanShvartsman2018}, and the criteria for values in the plane to
+Shvartsman~\cite{Shvartsman2023}. These results are theirs.
+
+\section*{Data availability}
+The script \texttt{five\_ray\_pairs.py}, which uses only the Python standard library, checks the hypothesis of
+Lemma~\ref{lem:segments} on all ten pairs of rays and the final chord inequality of the obstruction at sample
+values of $H$ in $[0,H_*)$ and just above $H_*$. It and its output \texttt{five\_ray\_pairs.out} are in the
+repository \url{https://github.com/yspennstate/lipschitz-selections-planar-stars/tree/v1.0}.
+
+\appendix
+\section{Table of symbols}\label{app:symbols}
+Each symbol is listed with its meaning and the place where it is defined. Letters used only inside one proof
+($g$, $t$, $\psi$, $\gamma_j$, $\epsilon_j$, $\mathbf e$, $\iota$, $W$, $\xi,\mu,\eta,\nu$, $T$) are defined there
+and not listed.
+
+\smallskip
+\begin{tabular}{p{0.22\textwidth}p{0.70\textwidth}}
+\toprule
+Symbol & Meaning (where defined)\\ \midrule
+$\dH$ & Hausdorff distance (Section~\ref{sec:intro})\\
+$L$ & Lipschitz constant of $F$; $L=1$ in Sections~\ref{sec:lift}--\ref{sec:five} (Section~\ref{sec:intro}, Section~\ref{sec:lift})\\
+$u_i$, $k$ & the directions of the rays and their number (Section~\ref{sec:intro})\\
+$X$ & the star $\bigcup_i\{ru_i:0\le r\le1\}$ (Section~\ref{sec:intro})\\
+$A_i$, $F$ & the fibres and the conical map $F(ru_i)=rA_i$ (equation \eqref{eq:conical})\\
+$f$, $z_i$ & a selection and its points, $f(ru_i)=rz_i$ (Theorem~\ref{thm:four})\\
+$p$, $\zeta$ & the point and the prescribed value $f(p)=\zeta$ (Theorem~\ref{thm:four})\\
+$r_0$, $z_*$ & $p=r_0u_{i_0}$ and $z_*=\zeta/r_0$ (proof of Theorem~\ref{thm:four})\\
+$q_*$, $H_*$, $b_*$ & the constants of Theorem~\ref{thm:five} (Section~\ref{sec:intro})\\
+$B$, $S^2$ & the closed unit disk and the unit sphere (Section~\ref{sec:lift})\\
+$h(z)$, $P(z)$ & the height $\sqrt{1-|z|^2}$ and the lift $(z,h(z))$ (Section~\ref{sec:lift})\\
+$N$ & the north pole $(0,0,1)$ (Section~\ref{sec:lift})\\
+$\sigma$, $\angle$ & spherical distance on $S^2$ and angle between unit vectors (Section~\ref{sec:lift})\\
+$\theta$ & a gap between consecutive rays (equation \eqref{eq:consecutive})\\
+$a$ & the angle between two rays in Lemma~\ref{lem:edge}\\
+$a,b,c$, $D$ & three acute gaps with $a+b+c>\pi$ and $D=2\pi-(a+b+c)$ (Lemma~\ref{lem:closing})\\
+$P_0,\dots,P_3$, $h_i$ & four lifts and their heights (Lemma~\ref{lem:closing})\\
+$U,V,E_1,E_2$, $\mathbf n$ & forward tangents and the normal used in the proof of Lemma~\ref{lem:closing}\\
+$q$, $\tau$, $\lambda$, $\alpha$, $\beta$, $c$ & the parameters of the five-ray configuration (Section~\ref{sec:five})\\
+$D$ & the unused gap $2\pi-2(\alpha+\beta)$ (Section~\ref{sec:five})\\
+$H$, $b$ & the height and norm of the prescribed value, $b=\sqrt{1-H^2}$ (Section~\ref{sec:five})\\
+$h_i$, $v_i$, $\delta_i$ & heights, half-lengths and turning angles of the segments (Section~\ref{sec:five})\\
+$Q_j$ & lifts of the segment endpoints (Section~\ref{sec:five})\\
+$\varrho$ & the rotation $(z,h)\mapsto(-z,h)$ of $S^2$ (Section~\ref{sec:five})\\
+$w_i$; $S,S'$, $w,w'$, $\omega,\omega'$ & half-length vectors of the segments in Theorem~\ref{thm:five}; two
+centred segments, their endpoints and two unit vectors (Lemma~\ref{lem:segments})\\
+\bottomrule
+\end{tabular}
+
+\begin{thebibliography}{9}
+
+\bibitem{BaierFarkhi2013}
+R.~Baier and E.~Farkhi, \emph{Regularity of set-valued maps and their selections through set differences.
+Part 1: Lipschitz continuity}, Serdica Math.\ J.\ \textbf{39} (2013), 365--390.
+
+\bibitem{Chistyakov1998}
+V.~V.~Chistyakov, \emph{On the theory of set-valued maps of bounded variation of one real variable}, Sb.\
+Math.\ \textbf{189} (1998), no.~5, 797--819.
+
+\bibitem{FeffermanShvartsman2018}
+C.~Fefferman and P.~Shvartsman, \emph{Sharp finiteness principles for Lipschitz selections}, Geom.\ Funct.\
+Anal.\ \textbf{28} (2018), no.~6, 1641--1705.
+
+\bibitem{Shvartsman2023}
+P.~Shvartsman, \emph{Existence criteria for Lipschitz selections of set-valued mappings in $\R^2$},
+preprint (2023), arXiv:2306.14042.
+
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026,
+\url{https://github.com/yspennstate/math-brain-public/tree/5427734deee9be643d6dfbdd5e7d4baeeefe4a4a}.
+
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, 2026, \url{https://doi.org/10.5281/zenodo.24150837}; source at
+\url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24}.
+
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026,
+\url{https://github.com/yspennstate/brain-framework-public/tree/46b935d26d5a2893f7790b60466387dd8da47ef5}.
+
+\end{thebibliography}
+
+\end{document}
