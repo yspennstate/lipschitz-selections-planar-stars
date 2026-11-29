@@ -4,8 +4,8 @@ Yitzchak Shmalo
 
 A set-valued map on a star of four planar rays, with compact convex values that scale along each ray and
 Hausdorff-Lipschitz constant L, has an L-Lipschitz selection through every point of its graph. Five rays do not
-suffice: there is a five-ray configuration in which no L-Lipschitz selection passes through a prescribed value of
-norm above b*L, with b* = 0.9945...
+suffice: for every b with b* < b <= 1, where b* = 0.9945424816... is an explicit algebraic number, there are five
+rays, centred segments and a prescribed value of norm b through which no 1-Lipschitz selection passes.
 
 Contents
 
