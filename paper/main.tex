@@ -50,7 +50,7 @@ values in $\R^m$ has a Lipschitz selection through every point of its graph, but
 $m$ as well as on $L$ (see \cite[Section~1]{BaierFarkhi2013}). Fefferman and Shvartsman
 \cite{FeffermanShvartsman2018} reduce the existence of a Lipschitz selection to subsets of at most
 $2^m$ points when the values lie in $\R^m$, again up to a factor depending on $m$. Their argument passes through finite
-metric trees \cite[Sections~2 and~5]{FeffermanShvartsman2018}, where the distance between two vertices is the length
+metric trees (Sections~2 and~5 and Corollary~4.15 of the arXiv version of \cite{FeffermanShvartsman2018}), where the distance between two vertices is the length
 of the path joining them, and there too the constant depends on $m$. A star of rays with the Euclidean distance
 is not of this kind: two points on different rays that are not opposite are closer than the path through
 the centre. Shvartsman \cite{Shvartsman2023} gives geometric criteria for values
@@ -108,7 +108,7 @@ Theorem~\ref{thm:four} it needs all five rays. The constant $b_*$ is the best on
 configurations used in Section~\ref{sec:five}; we do not know the smallest prescribed norm at which five rays can
 fail.
 
-The idea of the proof is to lift each point $z$ of the unit disk to the point $P(z)=(z,\sqrt{1-|z|^2})$ of the
+The full proofs are in Sections~\ref{sec:lift}--\ref{sec:five}. The idea of the proof is to lift each point $z$ of the unit disk to the point $P(z)=(z,\sqrt{1-|z|^2})$ of the
 upper hemisphere. For conical selections the Lipschitz condition across two rays at all pairs of radii is then
 equivalent to a single inequality: the spherical distance between the lifts is at most the angle between the
 rays (Lemma~\ref{lem:identity}). Choosing the points ray by ray from the prescribed one, a projection argument
@@ -521,12 +521,12 @@ Shvartsman~\cite{Shvartsman2023}. These results are theirs.
 The script \texttt{five\_ray\_pairs.py}, which uses only the Python standard library, checks the hypothesis of
 Lemma~\ref{lem:segments} on all ten pairs of rays and the final chord inequality of the obstruction at sample
 values of $H$ in $[0,H_*)$ and just above $H_*$. It and its output \texttt{five\_ray\_pairs.out} are in the
-repository \url{https://github.com/yspennstate/lipschitz-selections-planar-stars/tree/v1.1}.
+repository \url{https://github.com/yspennstate/lipschitz-selections-planar-stars/tree/v1.2}.
 
 \appendix
 \section{Table of symbols}\label{app:symbols}
 Each symbol is listed with its meaning and the place where it is defined. Letters used only inside one proof
-($g$, $t$, $\psi$, $\gamma_j$, $\epsilon_j$, $\mathbf e$, $\iota$, $W$, $\xi,\mu,\eta,\nu$, $T$) are defined there
+($g$, $t$, $\psi$, $\gamma_j$, $\epsilon_j$, $\mathbf e$, $\iota$, $W$, $\xi,\mu,\eta,\nu$, $T$, and the angle $\varphi$ in $e(\varphi)$ of Section~\ref{sec:five}) are defined there
 and not listed.
 
 \smallskip
@@ -574,7 +574,7 @@ Math.\ \textbf{189} (1998), no.~5, 797--819.
 
 \bibitem{FeffermanShvartsman2018}
 C.~Fefferman and P.~Shvartsman, \emph{Sharp finiteness principles for Lipschitz selections}, Geom.\ Funct.\
-Anal.\ \textbf{28} (2018), no.~6, 1641--1705.
+Anal.\ \textbf{28} (2018), no.~6, 1641--1705; long version arXiv:1708.00811.
 
 \bibitem{Shvartsman2023}
 P.~Shvartsman, \emph{Existence criteria for Lipschitz selections of set-valued mappings in $\R^2$},
