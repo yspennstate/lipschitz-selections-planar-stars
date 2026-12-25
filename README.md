@@ -1,5 +1,7 @@
 # Lipschitz selections through a prescribed value on a star of four planar rays
 
+Zenodo: [doi:10.5281/zenodo.24663809](https://doi.org/10.5281/zenodo.24663809) (all versions).
+
 Yitzchak Shmalo
 
 A set-valued map on a star of four planar rays, with compact convex values that scale along each ray and
