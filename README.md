@@ -1,5 +1,7 @@
 # Lipschitz selections through a prescribed value on a star of four planar rays
 
+[Paper (PDF)](paper/main.pdf)
+
 Zenodo: [doi:10.5281/zenodo.24663809](https://doi.org/10.5281/zenodo.24663809) (all versions).
 
 Yitzchak Shmalo
